@@ -1,0 +1,30 @@
+# Optional. See REMOTE.md. No host port is added.
+services:
+  remote:
+    build: ./gateway
+    environment:
+      HOMETAB_PASSWORD: ${HOMETAB_PASSWORD:?Run the launcher first}
+      VIEWER_PASSWORD: ${VIEWER_PASSWORD:?Run the launcher first}
+      ACCESS_MODE: cloudflare
+      PUBLIC_HOST: ${PUBLIC_HOST:?Set the Access hostname}
+      ACCESS_TEAM: ${ACCESS_TEAM:?Set the team name}
+      ACCESS_AUD: ${ACCESS_AUD:?Set the application audience}
+      ACCESS_EMAIL: ${ACCESS_EMAIL:?Set the permitted login}
+    depends_on: [browser]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [desk, edge]
+    restart: unless-stopped
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run --token-file /run/secrets/tunnel_token
+    depends_on: [remote]
+    secrets: [tunnel_token]
+    networks: [edge]
+    restart: unless-stopped
+networks:
+  edge: {}
+secrets:
+  tunnel_token:
+    file: ./tunnel.token

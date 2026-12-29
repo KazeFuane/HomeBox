@@ -1,0 +1,43 @@
+name: hometab
+services:
+  browser:
+    image: lscr.io/linuxserver/chromium:latest
+    environment:
+      CUSTOM_USER: hometab
+      PASSWORD: ${VIEWER_PASSWORD:?Run the launcher first}
+      TZ: Africa/Casablanca
+      SUBFOLDER: /browser/
+      CHROME_CLI: --restore-last-session
+      HARDEN_DESKTOP: "true"
+      HARDEN_OPENBOX: "true"
+      RESTART_APP: "true"
+      NO_GAMEPAD: "true"
+      NO_WEBCAM: "true"
+      SELKIES_MICROPHONE_ENABLED: "false|locked"
+      SELKIES_ENABLE_CLIPBOARD: "false"
+      SELKIES_FILE_TRANSFERS: none
+      SELKIES_UI_SIDEBAR_SHOW_SHARING: "false|locked"
+      SELKIES_FRAMERATE: "30,8-60"
+    volumes:
+      - profile:/config
+    shm_size: 1gb
+    restart: unless-stopped
+    stop_grace_period: 30s
+    networks: [desk]
+  gateway:
+    build: ./gateway
+    environment:
+      HOMETAB_PASSWORD: ${HOMETAB_PASSWORD:?Run the launcher first}
+      VIEWER_PASSWORD: ${VIEWER_PASSWORD:?Run the launcher first}
+    depends_on: [browser]
+    ports:
+      - "127.0.0.1:8787:8080"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [desk]
+    restart: unless-stopped
+networks:
+  desk: {}
+volumes:
+  profile: {}

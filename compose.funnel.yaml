@@ -1,0 +1,38 @@
+# The Funnel connector is opt-in. Only the remote gateway shares its loopback.
+services:
+  link:
+    image: tailscale/tailscale:stable
+    entrypoint: ["tailscaled"]
+    command: ["--tun=userspace-networking", "--statedir=/var/lib/tailscale", "--socket=/tmp/homebox.sock"]
+    volumes: [tailstate:/var/lib/tailscale]
+    networks: [desk]
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+  enrollment:
+    image: homebox-away:0.3
+    pull_policy: never
+    profiles: ["setup"]
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes: [pairing:/pair]
+    healthcheck:
+      disable: true
+  away:
+    image: homebox-away:0.3
+    build: ./gateway
+    environment:
+      HOMETAB_PASSWORD: ${HOMETAB_PASSWORD:?Run Start.cmd}
+      VIEWER_PASSWORD: ${VIEWER_PASSWORD:?Run Start.cmd}
+      ACCESS_MODE: funnel
+    network_mode: service:link
+    depends_on: [link]
+    volumes: [pairing:/pair]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+volumes:
+  tailstate: {}
+  pairing: {}

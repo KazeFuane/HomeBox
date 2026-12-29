@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1016">
+<title>HomeBox</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/ui.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<section id="login" hidden>
+ <div class="loginCard">
+  <div class="banner"><div class="brand"><img src="/mark.svg" alt="">HomeBox</div></div>
+  <form id="unlock">
+   <h1>Sign in to HomeBox</h1>
+   <p>Use the password from your home PC.</p>
+   <input type="text" hidden autocomplete="username" value="soufiane">
+   <label for="password">HomeBox password</label>
+   <div class="field"><input id="password" type="password" autocomplete="current-password" required maxlength="128"><button type="button" class="icon" id="eye" aria-label="Show password"><i data-i="eye"></i></button></div>
+   <div id="second" hidden>
+    <label for="code">Authenticator code</label>
+    <div class="field"><input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6 digits"></div>
+   </div>
+   <p class="error" id="error" role="alert"></p>
+   <button class="primary" id="submit">Sign in <i data-i="right"></i></button>
+   <button type="button" class="link help">Where do I find my password?</button>
+  </form>
+ </div>
+</section>
+<div id="dashboard" hidden>
+<header><div class="wrap bar">
+ <div class="brand"><img src="/mark.svg" alt="">HomeBox</div>
+ <nav>
+  <button data-page="overview" class="current"><i data-i="grid"></i>Overview</button>
+  <button data-page="activity"><i data-i="activity"></i>Activity</button>
+  <button data-page="settings"><i data-i="settings"></i>Settings</button>
+ </nav>
+ <div class="account">
+  <span id="demo" hidden>Preview</span>
+  <button class="icon help" aria-label="Help"><i data-i="help"></i></button>
+  <span class="divider"></span>
+  <button id="profile" aria-label="Account" aria-expanded="false"><b id="initial">H</b><i data-i="down"></i></button>
+  <div id="menu" hidden><strong id="owner">HomeBox</strong><button data-page="settings"><i data-i="settings"></i>Settings</button><button class="signout"><i data-i="exit"></i>Sign out</button></div>
+ </div>
+</div></header>
+<main class="wrap">
+<section id="overview">
+ <div class="hero">
+  <div id="status" role="status"><span></span><b>Checking browser</b></div>
+  <h1 id="greeting">Sign in to HomeBox</h1>
+  <p id="subtitle">Checking your home browser…</p>
+  <a class="primary" id="open" target="_blank" rel="noopener noreferrer" aria-disabled="true">Open browser<i data-i="launch"></i></a>
+ </div>
+ <div class="panels">
+  <article>
+   <div class="heading"><i data-i="monitor"></i><h2>Session details</h2></div>
+   <dl>
+    <div><dt>Browser</dt><dd><svg viewBox="0 0 32 32" width="19" height="19"><circle cx="16" cy="16" r="16" fill="#84bdff"/><path d="M2 8A16 16 0 0 1 30 8H16L9 20Z" fill="#4c91ed"/><path d="M2 8 10 20Q12 23 19 23L14 32A16 16 0 0 1 2 8" fill="#2666c6"/><circle cx="16" cy="16" r="7" stroke="#eaf7ff" stroke-width="2.5" fill="#377bd8"/></svg>Chromium</dd></div>
+    <div><dt>Host</dt><dd><i data-i="home"></i>Home PC</dd></div>
+    <div><dt>Profile</dt><dd><i data-i="drive"></i>Persistent</dd></div>
+    <div><dt>Access</dt><dd><i data-i="shield"></i><span id="access">Local</span></dd></div>
+   </dl>
+  </article>
+  <article>
+   <div class="heading"><i data-i="pulse"></i><h2>Connection</h2><button class="icon" id="refresh" aria-label="Check connection" title="Check connection"><i data-i="refresh"></i></button></div>
+   <div class="metrics"><div><b id="value">—</b> ms</div><span id="quality"></span></div>
+   <div class="note">Response time</div>
+   <svg id="chart" viewBox="0 0 460 76" preserveAspectRatio="none" role="img" aria-label="Recent response times">
+    <defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#47e0b7" stop-opacity=".27"/><stop offset="1" stop-color="#47e0b7" stop-opacity="0"/></linearGradient></defs>
+    <path stroke="#2c3741" stroke-dasharray="4 5" fill="none" d="M0 14h460M0 42h460M0 70h460"/>
+    <path id="area" fill="url(#fade)"/><path id="line" stroke="#59e7bd" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/><circle id="tip" cx="457" cy="50" r="3.3" fill="#60edc3"/>
+   </svg>
+   <div class="axis"><span id="span">First check</span><span>Now</span></div>
+  </article>
+ </div>
+ <article class="recent">
+  <div class="heading"><i data-i="history"></i><h2>Recent activity</h2><button class="link" data-page="activity">View all <i data-i="right"></i></button></div>
+  <div id="latest"></div>
+ </article>
+</section>
+<section id="activity" hidden>
+ <h1>Activity</h1><p>Events since this dashboard started. Times use this device’s clock.</p>
+ <article><div class="heading"><i data-i="history"></i><h2>Session history</h2></div><div id="history"></div></article>
+</section>
+<section id="settings" hidden>
+ <h1>Settings</h1><p>Preferences apply to this device.</p>
+ <article>
+  <div class="heading"><i data-i="settings"></i><h2>Dashboard</h2></div>
+  <label class="row"><span>Open browser in a new tab</span><input type="checkbox" id="newTab" checked></label>
+  <label class="row"><span>Connection checks</span><select id="interval"><option value="5">Every 5 seconds</option><option value="15">Every 15 seconds</option><option value="60">Every minute</option><option value="0">Manual</option></select></label>
+ </article>
+ <article>
+  <div class="heading"><i data-i="shield"></i><h2>Account</h2></div>
+  <div class="row"><span id="accountName">HomeBox</span><button class="link signout">Sign out <i data-i="exit"></i></button></div>
+  <div class="row"><span id="methodLabel">Private access</span><button class="link help">How it works <i data-i="help"></i></button></div>
+ </article>
+</section>
+<footer><span>HomeBox <span class="muted">v0.3.2</span></span><span id="foot"></span></footer>
+</main>
+</div>
+<dialog id="info"><div class="heading"><h2 id="dialogTitle"></h2><button class="icon" id="close" aria-label="Close"><i data-i="x"></i></button></div><div id="message"></div></dialog>
+<noscript>Enable JavaScript to use HomeBox.</noscript>
+</body></html>
